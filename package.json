@@ -1,0 +1,31 @@
+{
+  "name": "ftp-hanoi",
+  "private": true,
+  "description": "Kho dữ liệu số Hà Nội — hệ thống lưu trữ, trao đổi dữ liệu TP – xã, phường",
+  "workspaces": [
+    "worker",
+    "web"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "eslint .",
+    "test": "npm run test --workspaces",
+    "dev:api": "npm run dev --workspace worker",
+    "dev:web": "npm run dev --workspace web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.0.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@types/node": "^22.20.7"
+  },
+  "type": "module"
+}

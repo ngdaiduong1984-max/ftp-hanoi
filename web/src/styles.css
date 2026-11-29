@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Chế độ tối theo lớp .dark trên <html> (người dùng chọn hoặc theo hệ điều hành). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Bảng màu: Mực Hồ Gươm (teal đậm) làm chủ đạo, đỏ son chỉ cho trạng thái quan trọng.
+ * Mọi màu dùng qua token để chế độ tối đổi một chỗ.
+ */
+:root {
+  --bg: #f2f5f4;
+  --surface: #ffffff;
+  --surface-2: #e8eeec;
+  --line: #d5dfdc;
+  --ink: #16211f;
+  --ink-2: #4a5b57;
+  --ink-3: #6f807c;
+  --brand: #0f4c4a;
+  --brand-ink: #f2f5f4;
+  --action: #1f7a72;
+  --action-hover: #18645e;
+  --action-soft: #dcefeb;
+  --son: #b8322a;
+  --son-soft: #f8e3e1;
+  --focus: #1f7a72;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0d1615;
+  --surface: #13201e;
+  --surface-2: #1a2a28;
+  --line: #27403c;
+  --ink: #e3ecea;
+  --ink-2: #a9bbb7;
+  --ink-3: #7f9591;
+  --brand: #0a3533;
+  --brand-ink: #e3ecea;
+  --action: #5bbfb1;
+  --action-hover: #79d0c3;
+  --action-soft: #183a36;
+  --son: #ef6f64;
+  --son-soft: #3a1c1a;
+  --focus: #79d0c3;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-soft: var(--action-soft);
+  --color-son: var(--son);
+  --color-son-soft: var(--son-soft);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Đợt sáng lướt qua tấm khảm 126 ô ở trang đăng nhập — chuyển động duy nhất, chạy một lần. */
+@keyframes tile-sweep {
+  0% { opacity: var(--tile-base); }
+  40% { opacity: 1; }
+  100% { opacity: var(--tile-base); }
+}
+.tile {
+  opacity: var(--tile-base);
+  animation: tile-sweep 1.4s ease-out both;
+  animation-delay: var(--tile-delay);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile { animation: none; }
+}

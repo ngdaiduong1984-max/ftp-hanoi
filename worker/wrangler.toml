@@ -1,0 +1,14 @@
+# Cloudflare Worker: API của Kho dữ liệu số Hà Nội.
+# Bí mật (khoá Google, khoá ký vé...) đặt bằng `wrangler secret put`, KHÔNG ghi vào tệp này.
+name = "ftp-hanoi-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ALLOWED_ORIGINS = "https://ngdaiduong1984-max.github.io"
+
+# Ticket 02: điền id Hyperdrive sau khi tạo bằng `wrangler hyperdrive create`.
+# [[hyperdrive]]
+# binding = "HYPERDRIVE"
+# id = "<id>"

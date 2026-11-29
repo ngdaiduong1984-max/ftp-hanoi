@@ -1,0 +1,19 @@
+# Nháp đặc tả, ticket (repo công khai)
+.scratch/
+
+# Phụ thuộc và bản build
+node_modules/
+dist/
+.wrangler/
+.vite/
+
+# Biến môi trường, bí mật
+.env
+.env.*
+!.env.example
+.dev.vars
+*.local
+
+# Hệ điều hành
+.DS_Store
+.dev-db/

@@ -1,0 +1,25 @@
+{
+  "name": "worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch dev/server.ts",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "seed": "tsx dev/seed-cli.ts"
+  },
+  "dependencies": {
+    "@types/node": "^22.20.7",
+    "hono": "^4.13.23",
+    "postgres": "^3.4.9"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260702.1",
+    "@electric-sql/pglite": "^0.3.16",
+    "@hono/node-server": "^1.19.0",
+    "tsx": "^4.20.0",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.169.1"
+  }
+}
